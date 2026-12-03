@@ -21,7 +21,7 @@ jobs:
     # `build` job already validated nix against this commit minutes earlier,
     # and the nix output isn't attached to the GitHub release.
     if: ${{ github.event_name != 'workflow_dispatch' }}
-    uses: SpiralP/github-reusable-workflows/.github/workflows/build.yml@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
+    uses: SpiralP/github-reusable-workflows/.github/workflows/build.yml@d4b8136b3751f9201285d1afcad5a3572b8db55d # main
 
   windows:
     name: Build Windows ${{ matrix.config.arch }}
@@ -34,7 +34,7 @@ jobs:
           - { arch: i686, target: i686-pc-windows-msvc }
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
+      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@d4b8136b3751f9201285d1afcad5a3572b8db55d # main
         with:
           arch: ${{ matrix.config.arch }}
           target: ${{ matrix.config.target }}
@@ -69,7 +69,7 @@ jobs:
             libssl-dev:i386 \
             libssl3:i386
           echo "PKG_CONFIG_ALLOW_CROSS=1" >> "$GITHUB_ENV"
-      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
+      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@d4b8136b3751f9201285d1afcad5a3572b8db55d # main
         with:
           arch: ${{ matrix.config.arch }}
           target: ${{ matrix.config.target }}
@@ -86,7 +86,7 @@ jobs:
           - { arch: x86_64, target: x86_64-apple-darwin }
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@25687acacafde27cea2c0dc780b1ab4cbace2428 # main
+      - uses: SpiralP/github-reusable-workflows/.github/actions/build-classicube-plugin@d4b8136b3751f9201285d1afcad5a3572b8db55d # main
         with:
           arch: ${{ matrix.config.arch }}
           target: ${{ matrix.config.target }}
