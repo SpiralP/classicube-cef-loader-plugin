@@ -22,7 +22,7 @@ jobs:
       attestations: write # ditto
 
   release:
-    uses: SpiralP/github-reusable-workflows/.github/workflows/release.yml@68e59c203be3457fb95eb2cb97b7a816fefb200a # main
+    uses: SpiralP/github-reusable-workflows/.github/workflows/release.yml@09f65dbf8d1defb78279e3b177a7e45814ee9fac # main
     needs: build
     concurrency:
       group: release-${{ github.ref }}
